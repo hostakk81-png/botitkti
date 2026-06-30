@@ -133,11 +133,12 @@ RUN ADDITIONAL_PYTHONPATH="$PYTHONPATH" pip install --prefer-binary flare_bypass
 
 COPY rootfs /
 
+RUN chmod +x /opt/flare_bypasser/bin/FlareBypasserRun.sh
+
 # Cleanup environment - decrease image size.
 RUN pip cache purge && apt clean
 
 USER ${UID}
 
-# dumb-init avoids zombie chromium processes
 ENTRYPOINT ["/usr/bin/dumb-init", "--"]
 CMD ["/bin/bash", "-c", "/opt/flare_bypasser/bin/FlareBypasserRun.sh"]
